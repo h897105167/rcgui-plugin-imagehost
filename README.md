@@ -4,8 +4,8 @@
 
 English | [简体中文](README.zh-CN.md)
 
-> Host app: [h897105167/rclone_gui_windows](https://github.com/h897105167/rclone_gui_windows)
-> Plugin development guide: [docs/PLUGIN.md](https://github.com/h897105167/rclone_gui_windows/blob/main/docs/PLUGIN.md)
+> Host app: [h897105167/rclone-GUI](https://github.com/h897105167/rclone-GUI)
+> Plugin development guide: [docs/PLUGIN.md](https://github.com/h897105167/rclone-GUI/blob/main/docs/PLUGIN.md)
 
 This repository holds the plugin and nothing else: the Rust source, `config.json`, the packaging scripts and the release workflow. Every control you see in RCGUI is declared by `plugin_setting` in `config.json`, and the host draws the panel — there is no HTML, no front-end bundle, no JavaScript. Each label, placeholder and hint is declared twice in that file, `{"zh":…,"en":…}`, and the host renders whichever pair matches its interface language.
 
@@ -28,8 +28,8 @@ The panel is split into pages. `plugin_setting.pages` lists them in tab order, a
 
 ## Install
 
-- **Bundled.** RCGUI downloads the release archive named by `plugins/manifest.json`, verifies its SHA-256, unpacks it into `crates/app/assets/plugins/imagehost/` at build time, and copies it into `%APPDATA%\RCGUI\plugins\imagehost\` on first start. You do not install anything by hand.
-- **Manual.** Unpack `imagehost-<version>.zip` into `%APPDATA%\RCGUI\plugins\imagehost\`. The archive must contain `config.json`, `main.wasm` and `check.sha256`.
+- **Bundled.** RCGUI downloads the release archive named by `plugins/manifest.json`, verifies its SHA-256, unpacks it into `crates/app/assets/plugins/imagehost/` at build time, and copies it into `%APPDATA%\RCGUI\plugins\imagehost\` (Windows) or `~/.config/rcgui/plugins/imagehost/` (Linux) on first start. You do not install anything by hand.
+- **Manual.** Unpack `imagehost-<version>.zip` into `%APPDATA%\RCGUI\plugins\imagehost\` (Windows) or `~/.config/rcgui/plugins/imagehost/` (Linux). The archive must contain `config.json`, `main.wasm` and `check.sha256`.
 - **Removal.** Disabling the plugin in RCGUI keeps the package and its settings; uninstalling deletes both, including the `kv` store that holds your remote, directory and token.
 
 ## Panel

@@ -47,10 +47,11 @@ jobs:
           if cargo_ver != ver:
               errors.append(f"Cargo.toml 的 version 是 {cargo_ver}，config.json 是 {ver}")
 
+          crate = tomllib.load(open("Cargo.toml", "rb"))["package"]["name"]
           lock = tomllib.load(open("Cargo.lock", "rb"))
           locked = {p["name"]: p["version"] for p in lock.get("package", [])}
-          if locked.get(pid) != ver:
-              errors.append(f"Cargo.lock 里 {pid} 是 {locked.get(pid)}，config.json 是 {ver}")
+          if locked.get(crate) != ver:
+              errors.append(f"Cargo.lock 里 {crate} 是 {locked.get(crate)}，config.json 是 {ver}")
 
           tag = os.environ.get("TAG", "").lstrip("v")
           if tag and tag != ver:

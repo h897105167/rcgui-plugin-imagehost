@@ -4,8 +4,8 @@
 
 [English](README.md) | 简体中文
 
-> 宿主程序：[h897105167/rclone_gui_windows](https://github.com/h897105167/rclone_gui_windows)
-> 插件开发文档：[docs/PLUGIN.md](https://github.com/h897105167/rclone_gui_windows/blob/main/docs/PLUGIN.md)
+> 宿主程序：[h897105167/rclone-GUI](https://github.com/h897105167/rclone-GUI)
+> 插件开发文档：[docs/PLUGIN.md](https://github.com/h897105167/rclone-GUI/blob/main/docs/PLUGIN.md)
 
 这个仓库只有插件本身：Rust 源码、`config.json`、打包脚本和发布工作流。你在 RCGUI 里看到的每个控件，都由 `config.json` 的 `plugin_setting` 声明，面板由宿主画出来 —— 没有 HTML、没有前端包、没有 JavaScript。每个 label、placeholder 和提示语都在这个文件里写了两份，`{"zh":…,"en":…}`，宿主按自己界面当前的语言挑一份来显示。
 
@@ -28,8 +28,8 @@
 
 ## 安装
 
-- **随程序内置**。RCGUI 构建时按 `plugins/manifest.json` 指定的发布包下载、校验 SHA-256，解到 `crates/app/assets/plugins/imagehost/`；首次启动再拷到 `%APPDATA%\RCGUI\plugins\imagehost\`。不需要手工安装。
-- **手动**。把 `imagehost-<版本>.zip` 解到 `%APPDATA%\RCGUI\plugins\imagehost\`，包里必须有 `config.json`、`main.wasm` 和 `check.sha256`。
+- **随程序内置**。RCGUI 构建时按 `plugins/manifest.json` 指定的发布包下载、校验 SHA-256，解到 `crates/app/assets/plugins/imagehost/`；首次启动再拷到 `%APPDATA%\RCGUI\plugins\imagehost\`（Windows）或 `~/.config/rcgui/plugins/imagehost/`（Linux）。不需要手工安装。
+- **手动**。把 `imagehost-<版本>.zip` 解到 `%APPDATA%\RCGUI\plugins\imagehost\`（Windows）或 `~/.config/rcgui/plugins/imagehost/`（Linux），包里必须有 `config.json`、`main.wasm` 和 `check.sha256`。
 - **卸载**。在 RCGUI 里停用插件只保留包和设置；卸载会删掉两者，包括存着远程、目录和令牌的 `kv` 存储。
 
 ## 面板
