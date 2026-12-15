@@ -778,7 +778,7 @@ fn act_run(
                 work.insert("origin".to_string(), json!(""));
                 return after_link(&id, action, form, &cfg, &work);
             }
-            let host_cfg = format!("{data_dir}\\config.json");
+            let host_cfg = settings_path(&data_dir);
             let needs = vec![need(
                 "fs.read_text",
                 "host_cfg",
@@ -1804,7 +1804,11 @@ fn data_dir_of(provided: &Value) -> String {
 
 fn settings_path(data_dir: &str) -> String {
     let d = data_dir.trim_end_matches(['\\', '/']);
-    format!("{d}\\config.json")
+    if d.starts_with('/') {
+        format!("{d}/config.json")
+    } else {
+        format!("{d}\\config.json")
+    }
 }
 
 fn host_cfg_need(data_dir: &str) -> Value {
@@ -2114,4 +2118,30 @@ fn remember_path(cfg: &mut Cfg, dir: &str) {
     cfg.path_history.retain(|h| h != &d);
     cfg.path_history.insert(0, d);
     cfg.path_history.truncate(HISTORY_MAX);
+}
+
+#[cfg(test)]
+mod path_tests {
+    use super::settings_path;
+
+    #[test]
+    fn settings_path_uses_posix_separator_on_linux() {
+        assert_eq!(
+            settings_path("/home/alice/.config/rcgui"),
+            "/home/alice/.config/rcgui/config.json"
+        );
+        assert_eq!(
+            settings_path("/home/alice/.config/rcgui/"),
+            "/home/alice/.config/rcgui/config.json"
+        );
+    }
+
+    #[test]
+    fn settings_path_keeps_windows_separator() {
+        assert_eq!(
+            settings_path("C:\\Users\\alice\\AppData\\Roaming\\RCGUI"),
+            "C:\\Users\\alice\\AppData\\Roaming\\RCGUI\\config.json"
+        );
+        assert_eq!(settings_path("C:\\data\\"), "C:\\data\\config.json");
+    }
 }
